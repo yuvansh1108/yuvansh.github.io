@@ -58,9 +58,17 @@ permalink: /school/
   const message = document.getElementById('school-day-message');
   const today = new Date();
   const dayName = new Intl.DateTimeFormat('en', { weekday: 'long' }).format(today);
+  const dateKey = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, '0'),
+    String(today.getDate()).padStart(2, '0')
+  ].join('-');
 
   heading.textContent = '📅 Today is ' + dayName + '.';
-  if (today.getDay() === 0) {
+
+  if (dateKey === '2026-11-30') {
+    message.textContent = 'I’m currently out somewhere and have a few things to do. 💙';
+  } else if (today.getDay() === 0) {
     message.textContent = 'It’s Sunday, so I’m not going to school today. Enjoy the weekend! 💙';
   } else {
     message.textContent = 'Here’s what I’ve been learning at school. 💚';
