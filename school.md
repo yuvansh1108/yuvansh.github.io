@@ -5,65 +5,25 @@ permalink: /school/
 ---
 
 <style>
-  .school-intro {
-    margin-bottom: 22px;
-  }
-
+  .school-intro { margin-bottom: 22px; }
   .school-today {
-    border-color: rgba(34, 197, 94, 0.55) !important;
+    border: 1px solid rgba(34, 197, 94, .55);
     margin-bottom: 24px;
-  }
-
-  .previous-posts-box {
-    margin: 24px 0;
-    padding: 20px;
-    border: 1px solid rgba(56, 189, 248, 0.28);
+    padding: 22px;
     border-radius: 18px;
-    background: rgba(2, 6, 23, 0.35);
+    background: rgba(7, 24, 43, .72);
   }
-
-  .previous-posts-box h3 {
-    margin-top: 0;
+  .school-today h2 { margin-top: 0; }
+  .school-today p { color: #cbd5e1; }
+  .post-link { display: block; color: inherit; text-decoration: none; margin: 14px 0; }
+  .school-post-card {
+    padding: 18px;
+    border: 1px solid rgba(56, 189, 248, .22);
+    border-radius: 16px;
+    background: rgba(2, 10, 20, .45);
   }
-
-  .previous-posts-select {
-    width: 100%;
-    padding: 12px 14px;
-    border-radius: 12px;
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    background: #071a2b;
-    color: #eff6ff;
-    font: inherit;
-    cursor: pointer;
-  }
-
-  .previous-posts-select:focus {
-    outline: 2px solid rgba(34, 197, 94, 0.55);
-    outline-offset: 2px;
-  }
-
-  .previous-posts-button {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 10px 16px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #38bdf8, #22c55e);
-    color: #04111d !important;
-    text-decoration: none;
-    font-weight: 800;
-    cursor: pointer;
-    border: none;
-  }
-
-  .previous-posts-button:hover {
-    color: #04111d !important;
-    transform: translateY(-1px);
-  }
-
-  .previous-posts-empty {
-    color: #a7c0da;
-    margin: 8px 0 0;
-  }
+  .school-post-card h3 { margin: 0 0 8px; }
+  .school-post-meta { color: #7dd3fc; font-size: .9rem; }
 </style>
 
 <div class="school-intro">
@@ -71,41 +31,39 @@ permalink: /school/
   <p>Things I understood or discovered in school.</p>
 </div>
 
-<div class="card school-today">
-  <h3>📅 Today — October 7, 2026</h3>
-  <p><strong>Last day in school of the week</strong></p>
-  <p>Today in English, I read yesterday's story again, In EVS, I did another page about mammals and in Maths, I did mental maths.</p>
-</div>
-    
-      <option value="{{ post.url | relative_url }}">
-        {{ post.title }} — {{ post.date | date: "%B %d, %Y" }}
-      </option>
-    {% endfor %}
- 
+<section class="school-today" aria-live="polite">
+  <h2 id="school-day-heading">Checking the day…</h2>
+  <p id="school-day-message">Loading today’s school status.</p>
+</section>
 
+<h2>Previous School Posts</h2>
 <div id="school-post-list">
   {% assign items = site.posts | where: "category", "school" | sort: "date" | reverse %}
   {% for post in items %}
     <a class="post-link" href="{{ post.url | relative_url }}">
-      <div class="card">
+      <article class="school-post-card">
         <h3>{{ post.title }}</h3>
-        <div class="meta">{{ post.date | date: "%B %d, %Y" }}</div>
+        <div class="school-post-meta">{{ post.date | date: "%B %d, %Y" }}</div>
         <p>{{ post.excerpt | strip_html | truncate: 120 }}</p>
-      </div>
+      </article>
     </a>
+  {% else %}
+    <p>No school posts have been added yet.</p>
   {% endfor %}
 </div>
 
 <script>
-  const postSelect = document.getElementById('previous-school-post');
-  const openPostButton = document.getElementById('open-school-post');
+(function () {
+  const heading = document.getElementById('school-day-heading');
+  const message = document.getElementById('school-day-message');
+  const today = new Date();
+  const dayName = new Intl.DateTimeFormat('en', { weekday: 'long' }).format(today);
 
-  openPostButton.addEventListener('click', function () {
-    const url = postSelect.value;
-    if (url) {
-      window.location.href = url;
-    } else {
-      postSelect.focus();
-    }
-  });
+  heading.textContent = '📅 Today is ' + dayName + '.';
+  if (today.getDay() === 0) {
+    message.textContent = 'It’s Sunday, so I’m not going to school today. Enjoy the weekend! 💙';
+  } else {
+    message.textContent = 'Here’s what I’ve been learning at school. 💚';
+  }
+})();
 </script>
