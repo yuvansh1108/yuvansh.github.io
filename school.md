@@ -66,7 +66,7 @@ permalink: /school/
 
   heading.textContent = '📅 Today is ' + dayName + '.';
 
-  if (dateKey === '2026-11-30') {
+  if (dateKey >= '2026-11-30' && dateKey <= '2026-12-05') {
     message.textContent = 'I’m currently out somewhere and have a few things to do. 💙';
   } else if (today.getDay() === 0) {
     message.textContent = 'It’s Sunday, so I’m not going to school today. Enjoy the weekend! 💙';
