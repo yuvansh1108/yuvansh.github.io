@@ -42,11 +42,33 @@
 </header>
 <main>{{ content }}</main>
 <footer class="secret-footer"><a href="/secret-games/" aria-label="Top Secret">TOP SECRET</a></footer>
+<style>
+  .scroll-joke{position:fixed;left:50%;bottom:28px;z-index:100;transform:translate(-50%,18px) scale(.96);padding:14px 22px;border:1px solid rgba(56,189,248,.45);border-radius:16px;background:rgba(5,15,28,.94);color:#eff6ff;font-weight:850;font-size:clamp(1.1rem,3vw,1.5rem);letter-spacing:.04em;box-shadow:0 16px 48px rgba(0,0,0,.4),0 0 28px rgba(56,189,248,.18);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(16px);white-space:nowrap}
+  .scroll-joke.is-visible{opacity:1;transform:translate(-50%,0) scale(1)}
+  @media(prefers-reduced-motion:reduce){.scroll-joke{transition:none}}
+</style>
+<div class="scroll-joke" id="scroll-joke" role="status" aria-live="polite">STOP IT! 😂</div>
 <script>
 (function(){
   const header=document.getElementById('site-header');
+  const joke=document.getElementById('scroll-joke');
   if(!header)return;
-  const updateHeader=()=>header.classList.toggle('is-scrolled',window.scrollY>40);
+  let wasScrolled=false;
+  let animationCount=0;
+  let jokeShown=false;
+  const updateHeader=()=>{
+    const isScrolled=window.scrollY>40;
+    header.classList.toggle('is-scrolled',isScrolled);
+    // Count each time the Yuvansh's Lab → YL animation starts.
+    if(isScrolled&&!wasScrolled){
+      animationCount++;
+      if(animationCount>=100&&!jokeShown){
+        jokeShown=true;
+        if(joke)joke.classList.add('is-visible');
+      }
+    }
+    wasScrolled=isScrolled;
+  };
   updateHeader();
   window.addEventListener('scroll',updateHeader,{passive:true});
 })();
