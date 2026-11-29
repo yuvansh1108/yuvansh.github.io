@@ -380,7 +380,7 @@ body {
 
         <div class="hero-chip">
           <div class="hero-chip-label">Next</div>
-          <div class="hero-chip-value">YJ Language 🚀</div>
+          <div class="hero-chip-value">Chatty Pi 🚀</div>
         </div>
 
         <div class="hero-chip">
